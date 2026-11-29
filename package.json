@@ -1,0 +1,17 @@
+{
+  "name": "pachequinho",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pachequinho: aprenda Banco de Dados no estilo Duolingo, do básico ao SQL avançado",
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.mjs",
+    "test": "node --test testes/*.test.mjs",
+    "site": "node tools/montar-site.mjs",
+    "icones": "node tools/gerar-icones.mjs",
+    "vozes": "node tools/exportar-falas.mjs && powershell -NoProfile -ExecutionPolicy Bypass -File tools/gerar-vozes.ps1"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.16"
+  }
+}

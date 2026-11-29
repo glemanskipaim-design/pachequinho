@@ -1,0 +1,10 @@
+{
+  "test_cmd": "npm test",
+  "lint_cmd": null,
+  "require_hattori": false,
+  "require_yagyu_always": false,
+  "require_yagyu_on_auth": false,
+  "require_takumi_coverage": false,
+  "coverage_cmd": null,
+  "coverage_report": null
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pachequinho · Banco de Dados</title>
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1c2027">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><span class="marca-nome">Pachequinho</span><span class="marca-sub">Banco de Dados · do zero ao SQL avançado</span></div>
+    <div id="stats" class="stats"></div>
+  </header>
+  <nav id="abas" class="abas">
+    <button data-aba="trilha">Trilha</button>
+    <button data-aba="revisao">Revisão</button>
+    <button data-aba="erros">Erros</button>
+    <button data-aba="simulado">Simulado</button>
+    <button data-aba="console">Console SQL</button>
+    <button data-aba="progresso">Progresso</button>
+  </nav>
+  <main id="conteudo" class="conteudo"></main>
+  <div id="carregando" class="carregando-tela"></div>
+  <div id="sessao" class="sessao"></div>
+  <div id="modal" class="modal"></div>
+  <aside id="painel-tabelas" class="painel-tabelas"></aside>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

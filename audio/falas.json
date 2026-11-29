@@ -1,0 +1,672 @@
+[
+ {
+  "id": "abertura-0",
+  "texto": "Senta aí. Eu vou ler pra você. Devagarinho. Do jeito que você merece.",
+  "hash": "14090f6aed24"
+ },
+ {
+  "id": "abertura-1",
+  "texto": "Fecha os olhos. Não. Abre. Presta atenção em mim.",
+  "hash": "8ca14754f742"
+ },
+ {
+  "id": "abertura-2",
+  "texto": "Shhh. Escuta o Pachequinho. Eu vou repetir quantas vezes for preciso. Quantas vezes. For. Preciso.",
+  "hash": "5d138f873f91"
+ },
+ {
+  "id": "abertura-3",
+  "texto": "Chega mais perto. Mais. Isso. Agora escuta.",
+  "hash": "4119af846414"
+ },
+ {
+  "id": "u12-0",
+  "texto": "E se não existisse banco de dados? Uma rede social com 1 milhão de usuários: onde ficam as fotos? Dois postam ao mesmo tempo? O servidor cai no meio do upload? Achar 1 foto entre 50 milhões?",
+  "hash": "cfd276637c7e"
+ },
+ {
+  "id": "u12-1",
+  "texto": "Arquivo solto versus esse gê bê dê : três pessoas editam junto e a última gravação vence (arquivo) versus acesso controlado, ninguém sobrescreve ninguém (esse gê bê dê). Falhou, perdeu versus volta ao último estado válido. Buscar = ler tudo versus busca direta por índice.",
+  "hash": "4e95e7ce3026"
+ },
+ {
+  "id": "u12-2",
+  "texto": "Os quatro problemas que o esse gê bê dê resolve: concorrência (muitos ao mesmo tempo), integridade (dado sempre válido), recuperação (falhou, não perdeu) e performance (achar rápido, sempre).",
+  "hash": "fe82689c489f"
+ },
+ {
+  "id": "u12-3",
+  "texto": "Um esse gê bê dê não é um lugar de guardar: é um conjunto de garantias .",
+  "hash": "3d3f7e9dbadd"
+ },
+ {
+  "id": "u12-4",
+  "texto": "Cada geração resolveu uma dor : 1960 arquivos sequenciais (achar um registro = ler todos leva a índices e acesso direto) , 1970 modelo relacional de Codd (programa preso à estrutura física leva a independência de dados ) , 1990 objeto-relacional (tipos customizados) , 2000 NoSQL (escala global leva a documentos flexíveis) , 2020 bancos vetoriais (busca por similaridade, IA).",
+  "hash": "29eb059a94a7"
+ },
+ {
+  "id": "u12-5",
+  "texto": "Três níveis de abstração : externo (a tela do usuário, o que cada aplicação enxerga) , lógico (tabelas e relações) , físico (bytes no disco). A separação permite mudar embaixo sem quebrar em cima .",
+  "hash": "2f1dc98813ff"
+ },
+ {
+  "id": "u12-6",
+  "texto": "Na prática, o nível externo aparece como VIEW : uma consulta com nome, que mostra a cada um só o que ele precisa.",
+  "hash": "70085df8f44b"
+ },
+ {
+  "id": "u13-0",
+  "texto": "Antes de modelar, entender. Requisito funcional = o que o sistema faz ( registrar empréstimo de exemplar ). Não-funcional = quão bem faz ( registrar em menos de 3 segundos ).",
+  "hash": "b34a0a6ddc06"
+ },
+ {
+  "id": "u13-1",
+  "texto": "A régua : feito ou não feito é funcional; precisa de número para saber se está bom é não-funcional. O sistema deve ser rápido não é verificável: falta o número.",
+  "hash": "c071a4bed81b"
+ },
+ {
+  "id": "u13-2",
+  "texto": "Requisito sem persona é chute. Bibliotecária, estudante e quem reserva 5 exemplares querem coisas incompatíveis: requisito nasce de conflito, não de lista de desejos.",
+  "hash": "e569982727af"
+ },
+ {
+  "id": "u13-3",
+  "texto": "User story : Como (persona), quero (ação), para (valor) + critério de aceite . O para carrega o motivo: sem ele vira tarefa, e tarefa não se discute.",
+  "hash": "7cb76f6e0cca"
+ },
+ {
+  "id": "u13-4",
+  "texto": "MoSCoW : M ust (sem isso não abre) , S hould (dói, mas espera) , C ould (se sobrar tempo) , W on't have this time (agora não). A pergunta: se isso não existir na inauguração, abre?",
+  "hash": "fc3e710fcf95"
+ },
+ {
+  "id": "u13-5",
+  "texto": "Cinco dimensões de requisito não funcional : segurança, performance, disponibilidade, acessibilidade e escalabilidade. Sistema raramente morre por falta de funcionalidade; morre por não aguentar.",
+  "hash": "cf02bea5a5e9"
+ },
+ {
+  "id": "u13-6",
+  "texto": "Onde o banco mora : centralizada (1 servidor; caiu a internet, para tudo; você cuida) , distribuída (um por unidade; a unidade opera sozinha; você cuida de vários) , cloud-native (serviço gerenciado; custo mensal; o provedor cuida). Não há arquitetura certa, há arquitetura justificada .",
+  "hash": "121c4038df44"
+ },
+ {
+  "id": "u13-7",
+  "texto": "ó éle tê pê versus ó lép : ó éle tê pê = muitas operações pequenas, agora (registrar 1 empréstimo, ~0,01 s). ó lép = poucas consultas enormes (relatório anual). Otimizar um piora o outro: o relatório trava o balcão.",
+  "hash": "c9d5a643b2b5"
+ },
+ {
+  "id": "u14-0",
+  "texto": "Antes o que o sistema faz ; agora o que ele guarda .",
+  "hash": "41f714fdda58"
+ },
+ {
+  "id": "u14-1",
+  "texto": "Entidade é categoria, não ocorrência : LIVRO, não O Cortiço ; USUÁRIO, não a Maria . A maior parte dos erros nasce de confundir as duas.",
+  "hash": "75b06167683e"
+ },
+ {
+  "id": "u14-2",
+  "texto": "Quatro tipos de atributo : simples (nome) , composto (endereço = rua, número, cidade) , multivalorado (telefones) , derivado (idade, que vem da data de nascimento).",
+  "hash": "0bc50a3f7b2e"
+ },
+ {
+  "id": "u14-3",
+  "texto": "Relacionamento é o verbo que liga entidades (USUÁRIO empresta LIVRO) e também pode ter atributo ( data do empréstimo mora no relacionamento).",
+  "hash": "900d07b608b2"
+ },
+ {
+  "id": "u14-4",
+  "texto": "Cardinalidade um para um, um para N ou N para N, e ela é uma regra de negócio : descobre-se perguntando a quem trabalha no domínio.",
+  "hash": "1a0f12824cef"
+ },
+ {
+  "id": "u14-5",
+  "texto": "Notação de Chen (1976) : retângulo = entidade , elipse = atributo , losango = relacionamento , linha = conecta e leva a cardinalidade.",
+  "hash": "81d4c0d31029"
+ },
+ {
+  "id": "u14-6",
+  "texto": "Conceitual leva a lógico leva a físico : mêr sem tecnologia , tabelas, chaves e relações , banco em produção, com tipos e índices.",
+  "hash": "311e4878da7c"
+ },
+ {
+  "id": "u14-7",
+  "texto": "Teste de realidade : a biblioteca tem 3 exemplares separa LIVRO (a obra: título, autor, ISBN) de EXEMPLAR (a cópia que se empresta). Um LIVRO tem vários EXEMPLARES.",
+  "hash": "f58ff40b77f3"
+ },
+ {
+  "id": "u14-8",
+  "texto": "Verbo que guarda história vira substantivo : EMPRÉSTIMO tem atributos próprios (data, devolução, multa), se relaciona com USUÁRIO e EXEMPLAR e precisa ser rastreado, então é entidade.",
+  "hash": "54eafd2cfc76"
+ },
+ {
+  "id": "u15-0",
+  "texto": "O problema : LIVRO, EQUIPAMENTO e ESPAÇO com a mesma estrutura de empréstimo (código, situação, data de aquisição). Uma entidade só com campo tipo deixa dois terços da tabela vazios e permite o que não existe (sala com ISBN).",
+  "hash": "a2247cb4d25e"
+ },
+ {
+  "id": "u15-1",
+  "texto": "Generalização : o comum sobe para a entidade pai (ITEM EMPRESTAVEL). Especialização : o próprio fica nas filhas (isbn, num serie, capacidade). No brModelo, o triângulo.",
+  "hash": "08f948fdf162"
+ },
+ {
+  "id": "u15-2",
+  "texto": "As duas perguntas : total (todo pai é algum filho) versus parcial (pode haver pai puro , como o visitante); exclusiva (ou um, ou outro) versus sobreposta (pode ser os dois: o bolsista é aluno e funcionário). Não decore, pergunte ao domínio.",
+  "hash": "4fadf2583304"
+ },
+ {
+  "id": "u15-3",
+  "texto": "Quando não generalizar : sem atributo próprio nem relacionamento próprio, não é especialização. LIVRO NOVO/LIVRO USADO é só um atributo situacao .",
+  "hash": "4863b69d76b8"
+ },
+ {
+  "id": "u15-4",
+  "texto": "Agregação : tratar um relacionamento como entidade para ele se ligar a outra. A MULTA não é do usuário nem do exemplar, é do empréstimo. Se EMPRÉSTIMO já virou entidade, a agregação some.",
+  "hash": "16c34dc92f7a"
+ },
+ {
+  "id": "u15-5",
+  "texto": "Dicionário de dados : entidade, atributo, tipo conceitual (texto, número, data, booleano), descrição e obrigatoriedade, cobrindo 100% do modelo. Um modelo sem dicionário é um desenho que só a equipe entende.",
+  "hash": "5ac20b1088b5"
+ },
+ {
+  "id": "u15-6",
+  "texto": "Que dado é pessoal? Três perguntas por atributo: identifica pessoa? É sensível (éle gê pê dê artigo 5, II, lista fechada)? Tem finalidade declarada? Sem finalidade, é candidato a sair. Cadastro não é finalidade, é lugar.",
+  "hash": "c8ae739c7276"
+ },
+ {
+  "id": "u15-7",
+  "texto": "O histórico diz o que a pessoa pensa : quem leu o quê, e quando é mais sensível que nome e CPF.",
+  "hash": "70694b42f88d"
+ },
+ {
+  "id": "u15-8",
+  "texto": "Guarde a resposta, não o dado : se a data de nascimento só serve para saber se é menor, guarde e menor (booleano). Princípio da necessidade, éle gê pê dê artigo 6, III.",
+  "hash": "126794cf7968"
+ },
+ {
+  "id": "u16-0",
+  "texto": "A álgebra relacional é a matemática por trás do SQL: cada operação recebe relações (tabelas) e devolve uma relação.",
+  "hash": "633aa9d232a2"
+ },
+ {
+  "id": "u16-1",
+  "texto": "Seleção sigma escolhe linhas por uma condição: sigma ano maior que 2000 (livro) = WHERE .",
+  "hash": "333d07860b60"
+ },
+ {
+  "id": "u16-2",
+  "texto": "Projeção pi escolhe colunas : pi titulo (livro) = lista do SELECT . Na teoria, relação é conjunto, então a projeção elimina repetidos (em SQL: DISTINCT ).",
+  "hash": "19b5a4fc745a"
+ },
+ {
+  "id": "u16-3",
+  "texto": "Produto cartesiano versus combina cada linha de uma relação com cada linha da outra ( CROSS JOIN ): 10 usuários versus 6 editoras = 60 linhas.",
+  "hash": "474c39eee8ff"
+ },
+ {
+  "id": "u16-4",
+  "texto": "Junção junção = seleção sobre o produto: livro junção livro.id editora = editora.id editora editora = JOIN ... ON .",
+  "hash": "4eb244f70223"
+ },
+ {
+  "id": "u16-5",
+  "texto": "União união , diferença menos e interseção interseção exigem relações compatíveis (mesmo número de atributos, domínios compatíveis). Em SQL: UNION , EXCEPT , INTERSECT (todos eliminam repetidos).",
+  "hash": "01bda06d1206"
+ },
+ {
+  "id": "u16-6",
+  "texto": "Renomeação rô dá outro nome a uma relação ou atributo: em SQL, AS .",
+  "hash": "37d4abc01385"
+ },
+ {
+  "id": "u16-7",
+  "texto": "Equivalências : expressões diferentes com o mesmo resultado. A mais útil é empurrar a seleção para baixo (filtrar antes de juntar): menos linhas entram na junção. O otimizador do esse gê bê dê faz isso por você, e é por isso que o mesmo SQL pode ter planos diferentes.",
+  "hash": "862ad5494df3"
+ },
+ {
+  "id": "u03-0",
+  "texto": "Toda entidade vira tabela , identificador vira chave primária. Convenção da disciplina: livro , usuario , emprestimo (singular, minúscula, sem acento).",
+  "hash": "beedf6f066cc"
+ },
+ {
+  "id": "u03-1",
+  "texto": "um para N leva a a chave estrangeira mora no lado N : bicicleta.id cliente leva a cliente . A cardinalidade mínima decide o NOT NULL da chave estrangeira (mínimo 1 = NOT NULL).",
+  "hash": "910c32195dbc"
+ },
+ {
+  "id": "u03-2",
+  "texto": "N para N sempre vira tabela associativa com chave primária composta pelas duas FKs. O atributo do par mora nela: revisao peca.preco cobrado , livro autor.ordem autoria .",
+  "hash": "23c3b139f5e9"
+ },
+ {
+  "id": "u03-3",
+  "texto": "Multivalorado leva a tabela própria com chave primária (dono + valor): cliente telefone(id cliente, telefone) . Composto leva a uma coluna por parte (rua, numero, cidade). Derivado (idade) leva a não vira coluna, vira cálculo.",
+  "hash": "958dda6b71e8"
+ },
+ {
+  "id": "u03-4",
+  "texto": "um para um : a chave estrangeira pode ir dos dois lados; coloque onde a participação é obrigatória, com UNIQUE . E pergunte: por que são duas tabelas?",
+  "hash": "86dc0289fe99"
+ },
+ {
+  "id": "u03-5",
+  "texto": "Herança : tabela única + coluna discriminadora (rápida, mas colunas nulas; boa com poucos atributos próprios) , tabela por subclasse (limpa, exige JOIN) , tabela por classe concreta (sem JOIN, duplica atributos do pai).",
+  "hash": "ce368f3d12c3"
+ },
+ {
+  "id": "u03-6",
+  "texto": "DDL : CREATE TABLE com GENERATED ALWAYS AS IDENTITY PRIMARY KEY , REFERENCES tabela (coluna) , PRIMARY KEY (a, b) . ALTER TABLE : ADD COLUMN , DROP COLUMN , ADD CONSTRAINT , ALTER COLUMN ... SET NOT NULL , RENAME .",
+  "hash": "2b3b122f81a8"
+ },
+ {
+  "id": "u03-7",
+  "texto": "A ordem de criação (e de carga) segue as FKs: primeiro quem é referenciado (editora), depois quem referencia (livro leva a exemplar leva a emprestimo leva a multa).",
+  "hash": "a5e95844d072"
+ },
+ {
+  "id": "u03-8",
+  "texto": "O PostgreSQL cria índice sozinho para chave primária e UNIQUE , mas não para chave estrangeira : o índice da chave estrangeira é decisão sua.",
+  "hash": "fb11f29920aa"
+ },
+ {
+  "id": "u01-0",
+  "texto": "Normalização é remédio, não etiqueta : serve para tirar a redundância que gera falhas de integridade.",
+  "hash": "bb1a750b3e15"
+ },
+ {
+  "id": "u01-1",
+  "texto": "As três anomalias (tabela alocacao com projeto + colaborador): atualização (Gabriel muda de categoria e é preciso alterar várias linhas; esquecer uma deixa o banco inconsistente), inserção (não dá para cadastrar um projeto sem colaborador alocado), exclusão (apagar a última alocação de MAN023 apaga a existência do projeto).",
+  "hash": "342695e768b3"
+ },
+ {
+  "id": "u01-2",
+  "texto": "Dependência funcional X leva a Y : conhecendo X, Y fica determinado de forma única. cod colab leva a nome vale; nome leva a cod colab não vale (homônimos). dependência funcional é regra do mundo real, não coincidência da amostra .",
+  "hash": "a8e8dbfa363e"
+ },
+ {
+  "id": "u01-3",
+  "texto": "primeira forma normal : cada célula guarda um valor atômico. Multivalorado ( telefones = 55 9999-1111, 55 9888-2222 ) vira tabela própria (dono + valor). telefone1, telefone2, telefone3 é a solução errada.",
+  "hash": "e23ca75e61cf"
+ },
+ {
+  "id": "u01-4",
+  "texto": "segunda forma normal : primeira forma normal + nenhum atributo não-chave depende de parte da chave composta (dependência parcial). Com chave primária de uma coluna só, não há dependência parcial.",
+  "hash": "11f87b10635e"
+ },
+ {
+  "id": "u01-5",
+  "texto": "terceira forma normal : segunda forma normal + nenhum não-chave depende de outro não-chave (dependência transitiva, nada de dois saltos ): cod colab leva a categoria leva a salario pede a tabela plano cargos(categoria, salario) .",
+  "hash": "ca4e7824a299"
+ },
+ {
+  "id": "u01-6",
+  "texto": "forma normal de Boyce-Codd : para toda dependência funcional X leva a Y não trivial, X é superchave (todo determinante é chave candidata). É uma terceira forma normal mais rígida.",
+  "hash": "2ff124200d0a"
+ },
+ {
+  "id": "u01-7",
+  "texto": "Valor histórico (dilema da multa dia ): o valor cobrado num empréstimo de junho (R$ 0,50) mora no próprio fato; ler da política vigente (R$ 1,00) alteraria o passado.",
+  "hash": "9ba64fa9ee86"
+ },
+ {
+  "id": "u01-8",
+  "texto": "Desnormalizar só documentado ADR: por quê (qual requisito de desempenho, histórico ou auditoria), custo (onde surge redundância) e sincronização (que mecanismo/gatilho mantém a consistência).",
+  "hash": "1b50aca76d3d"
+ },
+ {
+  "id": "u02-0",
+  "texto": "Dinheiro nunca é float : NUMERIC é exato (mais lento); FLOAT é aproximado. 0.1 + 0.2 em float não dá 0.3 .",
+  "hash": "fe919bfb1dc1"
+ },
+ {
+  "id": "u02-1",
+  "texto": "VARCHAR255 sem critério é decisão disfarçada de não-decisão : o limite de tamanho é regra de negócio. Sem regra, TEXT .",
+  "hash": "e1f8ce51739e"
+ },
+ {
+  "id": "u02-2",
+  "texto": "Datas : DATE para dia; TIMESTAMPTZ para evento (com fuso: 23h em São Paulo vira o dia seguinte em Lisboa); INTERVAL para prazo (ex.: prazo de guarda).",
+  "hash": "9e85d736d542"
+ },
+ {
+  "id": "u02-3",
+  "texto": "CPF é texto : tem zero à esquerda e ninguém faz conta com ele. Mesma lógica para CEP, telefone e Lei nº 10.216 (identificador, não quantidade).",
+  "hash": "453878d9d3a4"
+ },
+ {
+  "id": "u02-4",
+  "texto": "Chaves : INTEGER para chave interna; UUID para chave exposta em URL. Listas : ENUM para lista fechada, tabela de referência + chave estrangeira para lista que evolui (perfil), DOMAIN para regra reutilizada em várias colunas. ARRAY/JSONB não servem para fugir de chave estrangeira.",
+  "hash": "22b606da0c71"
+ },
+ {
+  "id": "u02-5",
+  "texto": "Arquivo grande fica fora do banco (os 41 PDFs): guarde caminho + hash + MIME + tamanho.",
+  "hash": "029ce3885af1"
+ },
+ {
+  "id": "u02-6",
+  "texto": "A regra no banco, não só no código : NOT NULL (obrigatório), UNIQUE (não repete), CHECK (o valor faz sentido, olhando só a própria linha), chave estrangeira (o vínculo existe).",
+  "hash": "235e39b737ac"
+ },
+ {
+  "id": "u02-7",
+  "texto": "ON DELETE , decidido chave estrangeira por chave estrangeira: CASCADE (filhos somem junto), RESTRICT (não deixa apagar o pai com filhos), SET NULL (filhos ficam órfãos, chave estrangeira vira NULL). Sem cláusula, o padrão é NO ACTION , que também impede.",
+  "hash": "ff2b987b6d82"
+ },
+ {
+  "id": "u04-0",
+  "texto": "INSERT em lote : INSERT INTO editora (nome) VALUES ('Bookman'), ('Pearson'); é mais rápido que um INSERT por linha. A IDENTITY gera o id sozinha (não informe o id).",
+  "hash": "ca864bd2a6bf"
+ },
+ {
+  "id": "u04-1",
+  "texto": "COPY importa milhares de linhas de um arquivo CSV. INSERT ... SELECT copia de uma consulta. RETURNING id devolve o que foi gerado.",
+  "hash": "18071fd1eabe"
+ },
+ {
+  "id": "u04-2",
+  "texto": "UPDATE sem WHERE muda a tabela inteira e não dá erro: faz exatamente o que você mandou . Escreva o WHERE antes do SET, ou rode antes um SELECT com o mesmo WHERE.",
+  "hash": "410839bfb0ea"
+ },
+ {
+  "id": "u04-3",
+  "texto": "DELETE sem WHERE esvazia a tabela (se as FKs deixarem). A chave estrangeira pode impedir ( RESTRICT / NO ACTION ) ou levar os dependentes junto ( CASCADE ).",
+  "hash": "8f0029c2c1e4"
+ },
+ {
+  "id": "u04-4",
+  "texto": "Na carga, os INSERTs seguem a ordem das FKs: primeiro o referenciado, depois quem referencia.",
+  "hash": "de7a8721159c"
+ },
+ {
+  "id": "u04-5",
+  "texto": "TRUNCATE esvazia a tabela inteira de uma vez, sem WHERE (e, como você vai ver na unidade de triggers, passa por cima dos triggers de linha).",
+  "hash": "77e4f2157f46"
+ },
+ {
+  "id": "u05-0",
+  "texto": "Transação = tudo ou nada , como no PIX de R$ 1000: o débito e o crédito vão juntos entre BEGIN e COMMIT . Se cair no meio, ROLLBACK desfaz tudo.",
+  "hash": "6e85adca090c"
+ },
+ {
+  "id": "u05-1",
+  "texto": "SAVEPOINT é um ponto de retorno parcial: ROLLBACK TO nome desfaz só o que veio depois dele, e a transação continua. ROLLBACK sozinho desfaz a transação inteira.",
+  "hash": "247482ccebcc"
+ },
+ {
+  "id": "u05-2",
+  "texto": "Sem BEGIN, cada comando é uma transação sozinho ( autocommit ).",
+  "hash": "7efa27a761b9"
+ },
+ {
+  "id": "u05-3",
+  "texto": "No PostgreSQL, um erro dentro da transação a deixa abortada : os comandos seguintes são recusados ( current transaction is aborted ) até um ROLLBACK (ou ROLLBACK TO um savepoint anterior ao erro).",
+  "hash": "26f4465d50a3"
+ },
+ {
+  "id": "u05-4",
+  "texto": "ácid : A tomicidade (tudo ou nada) , C onsistência (as regras nunca quebram: chave primária, chave estrangeira, CHECK) , I solamento (uma transação não atrapalha a outra) , D urabilidade (confirmou, não some, nem com queda de energia).",
+  "hash": "25bf4025431f"
+ },
+ {
+  "id": "u05-5",
+  "texto": "Anomalias de concorrência : leitura suja (ler dado ainda não confirmado) , leitura não repetível (ler a mesma linha duas vezes e o valor mudou) , fantasma (repetir a consulta e aparecerem/sumirem linhas).",
+  "hash": "a0df8eac2872"
+ },
+ {
+  "id": "u05-6",
+  "texto": "Níveis de isolamento : READ UNCOMMITTED (no PostgreSQL funciona como READ COMMITTED) , READ COMMITTED (padrão do PostgreSQL; sem leitura suja) , REPEATABLE READ (no PostgreSQL também sem fantasma) , SERIALIZABLE (como se as transações fossem em fila; pode abortar uma com erro de serialização).",
+  "hash": "5927b96bbee2"
+ },
+ {
+  "id": "u06-0",
+  "texto": "SELECT colunas FROM tabela WHERE condição ORDER BY coluna . O WHERE também ajuda a performance: permite ao esse gê bê dê usar índices.",
+  "hash": "405b255db2ab"
+ },
+ {
+  "id": "u06-1",
+  "texto": "Operadores : = diferente de menor que maior que menor ou igual a maior ou igual a ; BETWEEN a AND b é inclusivo (inclui a e b); IN (lista) ; LIKE com % (qualquer sequência, inclusive vazia) e (exatamente um caractere); ILIKE ignora maiúsculas (PostgreSQL).",
+  "hash": "280a3af8e2f1"
+ },
+ {
+  "id": "u06-2",
+  "texto": "AND vem antes de OR : a OR b AND c = a OR (b AND c) . Na dúvida, parênteses. NOT nega: NOT IN ... .",
+  "hash": "f33f67af3d3a"
+ },
+ {
+  "id": "u06-3",
+  "texto": "NULL não é valor, é desconhecido : coluna = NULL nunca é verdadeiro. Use IS NULL / IS NOT NULL . COALESCE(x, 0) troca NULL por um valor.",
+  "hash": "959da6f7b009"
+ },
+ {
+  "id": "u06-4",
+  "texto": "ORDER BY é ASC por padrão; DESC inverte. Desempate com uma segunda coluna. Sem ORDER BY, a ordem das linhas não é garantida .",
+  "hash": "3fae22e6f833"
+ },
+ {
+  "id": "u06-5",
+  "texto": "DISTINCT tira as linhas repetidas do resultado. (Muito material diz que DISTINCT custa performance e sugere GROUP BY; no PostgreSQL atual os dois costumam dar plano parecido.)",
+  "hash": "ff69c0ef092a"
+ },
+ {
+  "id": "u06-6",
+  "texto": "Paginação : LIMIT tamanho OFFSET (pagina - 1) tamanho , sempre com ORDER BY (senão a página muda de conteúdo).",
+  "hash": "cab43b18f459"
+ },
+ {
+  "id": "u06-7",
+  "texto": "Ordem lógica de execução : FROM leva a WHERE leva a GROUP BY leva a HAVING leva a SELECT leva a ORDER BY leva a LIMIT. Por isso o alias do SELECT não existe no WHERE, mas existe no ORDER BY.",
+  "hash": "e8673193ca32"
+ },
+ {
+  "id": "u07-0",
+  "texto": "Agregações : COUNT conta linhas; COUNT(coluna) conta só os não nulos; SUM , AVG , MIN , MAX ignoram NULL.",
+  "hash": "9a5a1e254166"
+ },
+ {
+  "id": "u07-1",
+  "texto": "GROUP BY distribui as linhas em grupos; cada grupo vira uma linha. Toda coluna do SELECT que não está dentro de uma agregação precisa estar no GROUP BY (senão: must appear in the GROUP BY clause ).",
+  "hash": "22d5789fc3ff"
+ },
+ {
+  "id": "u07-2",
+  "texto": "WHERE versus HAVING : WHERE filtra linhas antes de agrupar (não aceita agregação); HAVING filtra grupos depois (aceita: HAVING AVG(preco) maior ou igual a 50 ).",
+  "hash": "02c109165bea"
+ },
+ {
+  "id": "u07-3",
+  "texto": "INNER JOIN : só as linhas com par dos dois lados. FROM livro l JOIN editora e ON e.id editora = l.id editora .",
+  "hash": "6574128b8c76"
+ },
+ {
+  "id": "u07-4",
+  "texto": "LEFT JOIN : todas as linhas da esquerda; sem par, as colunas da direita vêm NULL. RIGHT é o espelho; FULL traz os dois lados.",
+  "hash": "040e6c2eecb7"
+ },
+ {
+  "id": "u07-5",
+  "texto": "Anti-join ( quem não tem ): LEFT JOIN ... WHERE direita.id IS NULL (ou NOT EXISTS).",
+  "hash": "4f1be16539a3"
+ },
+ {
+  "id": "u07-6",
+  "texto": "Armadilha: num LEFT JOIN, filtro sobre a tabela da direita no WHERE elimina as linhas sem par (vira INNER). Ponha o filtro no ON .",
+  "hash": "42c857c655bc"
+ },
+ {
+  "id": "u07-7",
+  "texto": "Contar incluindo zero: LEFT JOIN + COUNT(direita.id) (o COUNT contaria 1 para quem não tem nada).",
+  "hash": "056022d3fba5"
+ },
+ {
+  "id": "u07-8",
+  "texto": "Self join : a tabela com ela mesma, com aliases (categoria e categoria pai). CROSS JOIN : produto cartesiano (linhas A versus linhas B).",
+  "hash": "0c5d09170e48"
+ },
+ {
+  "id": "u08-0",
+  "texto": "Subconsulta escalar devolve 1 valor e pode ir onde cabe um valor: WHERE ano maior que (SELECT AVGano FROM livro) .",
+  "hash": "9a1cc3b7c00d"
+ },
+ {
+  "id": "u08-1",
+  "texto": "IN (subconsulta) testa pertença a uma lista; EXISTS (subconsulta) testa se há pelo menos uma linha (para no primeiro achado).",
+  "hash": "5f74fe6f03ca"
+ },
+ {
+  "id": "u08-2",
+  "texto": "Armadilha do NOT IN : se a subconsulta devolver algum NULL, NOT IN não retorna nada (x diferente de NULL é desconhecido). Para quem não tem , prefira NOT EXISTS .",
+  "hash": "0249679d3198"
+ },
+ {
+  "id": "u08-3",
+  "texto": "Correlacionada : a subconsulta usa uma coluna da consulta de fora, e por isso é (logicamente) avaliada uma vez por linha: (SELECT COUNT FROM exemplar x WHERE x.id livro = l.id livro) .",
+  "hash": "0b91503d1dfb"
+ },
+ {
+  "id": "u08-4",
+  "texto": "CTE ( WITH nome AS (SELECT ...) ) dá nome a uma consulta intermediária e deixa a consulta legível, como uma tabela temporária que só existe naquele comando.",
+  "hash": "62ffdd8da412"
+ },
+ {
+  "id": "u08-5",
+  "texto": "Window function calcula sobre um conjunto de linhas sem colapsá-las (diferente do GROUP BY): função OVER (PARTITION BY grupo ORDER BY coluna) .",
+  "hash": "723b1fe60084"
+ },
+ {
+  "id": "u08-6",
+  "texto": "Ranking com empate em 2º: ROW NUMBER dá 1, 2, 3, 4 , RANK dá 1, 2, 2, 4 (pula) , DENSE RANK dá 1, 2, 2, 3 (não pula).",
+  "hash": "c6d97f56f298"
+ },
+ {
+  "id": "u08-7",
+  "texto": "Acumulado : SUM(valor) OVER (ORDER BY data) . Linha anterior/seguinte : LAGcol / LEADcol .",
+  "hash": "8e8cfc3d247a"
+ },
+ {
+  "id": "u08-8",
+  "texto": "WITH RECURSIVE : parte âncora UNION ALL parte recursiva (que referencia a própria CTE), até a recursiva não devolver mais linhas. Serve para hierarquias (categoria leva a subcategoria). Sem condição de parada, não termina.",
+  "hash": "d765f5217fb2"
+ },
+ {
+  "id": "u09-0",
+  "texto": "O que precisa valer sempre mora no banco. A regra da multa copiada em várias consultas: muda a regra, alguém esquece uma cópia.",
+  "hash": "9bc44784185d"
+ },
+ {
+  "id": "u09-1",
+  "texto": "Function : recebe valores, calcula e devolve um valor ( RETURNS tipo ); chamada dentro de SELECT , como upper ou count. Corpo entre $$ ... $$ , LANGUAGE plpgsql , DECLARE cria variável, SELECT ... INTO v guarda resultado, RETURN devolve. Uma function pode chamar outra.",
+  "hash": "3364ff8f6799"
+ },
+ {
+  "id": "u09-2",
+  "texto": "Procedure : executa uma operação de vários comandos, não devolve valor , chamada com CALL . A atomicidade vem da transação, não da procedure: o CALL sozinho é uma transação; dentro de um BEGIN, vale até o COMMIT. Procedure com SELECT dá erro, e function com CALL também.",
+  "hash": "e88e362a376c"
+ },
+ {
+  "id": "u09-3",
+  "texto": "Trigger = function de trigger ( RETURNS TRIGGER , diz o que fazer) + CREATE TRIGGER (diz quando: BEFORE/AFTER INSERT/UPDATE/DELETE ON tabela FOR EACH ROW EXECUTE FUNCTION f ). Dispara venha o comando de onde vier (aplicação, pgAdmin, psql).",
+  "hash": "cc74c2f322f0"
+ },
+ {
+  "id": "u09-4",
+  "texto": "NEW e OLD : INSERT leva a NEW = nova, OLD nulo , UPDATE leva a NEW = depois, OLD = antes , DELETE leva a NEW nulo, OLD = apagada. TG OP diz a operação.",
+  "hash": "04b12d38ffc9"
+ },
+ {
+  "id": "u09-5",
+  "texto": "RETURN : num AFTER, é ignorado (mas precisa existir). BEFORE INSERT/UPDATE: RETURN NEW grava; RETURN NULL descarta a linha sem erro. BEFORE DELETE: RETURN OLD apaga; RETURN NULL cancela. No BEFORE dá para mudar o NEW ( NEW.cadastrado em := now; ); no AFTER a mudança é ignorada.",
+  "hash": "9dd876f12c67"
+ },
+ {
+  "id": "u09-6",
+  "texto": "Auditoria : AFTER UPDATE grava antes/depois numa tabela de log, com quem ( current user ), de onde ( application name ) e quando ( now ) via DEFAULT. Para gravar só quando o status muda: IF NEW.status IS DISTINCT FROM OLD.status (o diferente de com NULL daria nulo e não gravaria). Auditoria completa = tabela de log com o antes, o depois, quem e quando.",
+  "hash": "2134acdf0d82"
+ },
+ {
+  "id": "u09-7",
+  "texto": "Validação : BEFORE + RAISE EXCEPTION cancela o comando inteiro. Diferente do CHECK, o trigger pode consultar outra tabela .",
+  "hash": "9728e2c5d30a"
+ },
+ {
+  "id": "u09-8",
+  "texto": "Limites : TRUNCATE e DISABLE TRIGGER passam por cima do trigger de linha; o trigger só registra o que acontece depois de criado. Nem toda regra mora no banco : regra que muda com a tela, validação que um CHECK/chave estrangeira já faz, consulta que uma VIEW resolve ficam fora. No banco: regra que vale para qualquer cliente, auditoria, versão que não se apaga , operação de vários passos tudo-ou-nada.",
+  "hash": "b2d014dc5c82"
+ },
+ {
+  "id": "u10-0",
+  "texto": "Índice é o catálogo da biblioteca : sem ele, ler os 82.000 exemplares para achar um; com ele, direto ao registro. Toda escrita paga o índice (INSERT, UPDATE e DELETE mantêm o índice atualizado).",
+  "hash": "dfa16dbf29dc"
+ },
+ {
+  "id": "u10-1",
+  "texto": "Indexe o que você procura : colunas de WHERE frequente, de JOIN (toda chave estrangeira é candidata, e o PostgreSQL não cria esse índice sozinho) e de ORDER BY . Que consulta o sistema faz mais? Que índice ela pede?",
+  "hash": "8bfa0ded192e"
+ },
+ {
+  "id": "u10-2",
+  "texto": "Quando não indexar : tabela pequena (o custo de manter supera o ganho; o planejador nem usa) e coluna com valor muito repetido (booleano, status com 3 valores).",
+  "hash": "519bad833b5b"
+ },
+ {
+  "id": "u10-3",
+  "texto": "EXPLAIN mostra o plano estimado , sem executar. EXPLAIN ANALYZE executa de verdade e mostra o tempo real: num UPDATE/DELETE, rode dentro de BEGIN ... ROLLBACK.",
+  "hash": "0aa43c73c5a9"
+ },
+ {
+  "id": "u10-4",
+  "texto": "Lendo o plano : Seq Scan = lê a tabela toda , Index Scan = vai pelo índice , Bitmap Heap Scan = índice marca as páginas, depois lê , Index Only Scan = responde só com o índice. cost=inicial..total (unidade arbitrária, para comparar planos), rows = linhas estimadas.",
+  "hash": "daba101ee544"
+ },
+ {
+  "id": "u10-5",
+  "texto": "Índice composto (a, b) serve para filtro em a ou em a e b , mas não bem para só b (regra do prefixo à esquerda). Ponha primeiro a coluna de igualdade mais usada.",
+  "hash": "e590981c180b"
+ },
+ {
+  "id": "u10-6",
+  "texto": "Índice parcial : CREATE INDEX ... WHERE status = 'Ativo' , menor, só para o subconjunto que a consulta procura. Índice de expressão : CREATE INDEX ON usuario (lower(email)) para WHERE lower(email) = ... ; função aplicada na coluna mata o índice simples.",
+  "hash": "399803594769"
+ },
+ {
+  "id": "u10-7",
+  "texto": "LIKE 'abc%' pode usar B-tree (com operador de padrão); LIKE '%abc' não. Busca textual com acento: tsvector + índice GIN (a base de uma boa busca textual). ANALYZE atualiza as estatísticas que o planejador usa.",
+  "hash": "8edfa371d647"
+ },
+ {
+  "id": "u11-0",
+  "texto": "Série temporal / log de eventos : cada linha é um fato com carimbo de tempo ( TIMESTAMPTZ ), e a tabela cresce só por INSERT ( append-only ): log não se edita, se acrescenta.",
+  "hash": "821ce82a6151"
+ },
+ {
+  "id": "u11-1",
+  "texto": "Agrupar por período : date trunc('day' | 'week' | 'month', momento) ou momento::date ; partes da data com extract(hour FROM momento) , extract(dow ...) .",
+  "hash": "8da3cb528644"
+ },
+ {
+  "id": "u11-2",
+  "texto": "Intervalos : momento maior ou igual a '2026-11-01' AND momento menor que '2026-11-02' (meio-aberto: pega o dia inteiro sem ambiguidade) , data + 7 (DATE + inteiro) , now - interval '7 days' , AT TIME ZONE 'America/Sao Paulo' .",
+  "hash": "42dbc270d91a"
+ },
+ {
+  "id": "u11-3",
+  "texto": "Buraco na série : dia sem evento não aparece no GROUP BY. generate series(inicio, fim, interval '1 day') + LEFT JOIN completa com zero.",
+  "hash": "3d4ba40a9ae0"
+ },
+ {
+  "id": "u11-4",
+  "texto": "Analytics : window functions no tempo, como média móvel AVGx OVER (ORDER BY dia ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) e variação dia a dia com LAG .",
+  "hash": "616982d929ec"
+ },
+ {
+  "id": "u11-5",
+  "texto": "Escala : índice BRIN (minúsculo, ótimo para tabela enorme inserida em ordem de tempo) , particionamento por intervalo ( PARTITION BY RANGE (momento) , uma partição por mês) , retenção : apagar ou agregar o que passou do prazo de guarda (éle gê pê dê art. 16).",
+  "hash": "071e848b063e"
+ },
+ {
+  "id": "u11-6",
+  "texto": "Framework de avaliação de paradigmas : escolha pelo padrão de acesso. Relacional = integridade, FKs, JOINs, transações , temporal = muita escrita em ordem, agregação por período, retenção , documento (JSONB/MongoDB) = estrutura variável, lido inteiro de uma vez.",
+  "hash": "69fc589f2fcf"
+ }
+]
