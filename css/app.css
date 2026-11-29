@@ -23,6 +23,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, label, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 body {
   background: var(--fundo);
   color: var(--texto);
@@ -44,7 +46,10 @@ kbd { font-size: .72em; border: 1px solid var(--borda); border-radius: 4px; padd
   padding: 12px 24px; border-bottom: 1px solid var(--borda); background: var(--superficie);
   position: sticky; top: 0; z-index: 5;
 }
-.marca { display: flex; flex-direction: column; }
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca-texto { display: flex; flex-direction: column; }
+.marca-icone { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+.aba-ico, .so-celular { display: none; }
 .marca-nome { font-weight: 800; font-size: 1.25rem; letter-spacing: .3px; color: var(--verde); }
 .marca-sub { font-size: .78rem; color: var(--suave); }
 .stats { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -536,3 +541,83 @@ kbd { font-size: .72em; border: 1px solid var(--borda); border-radius: 4px; padd
 .lista-pessoas .quem b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lista-pessoas .xp { font-weight: 800; color: var(--amarelo); white-space: nowrap; }
 .btn-sec.seguindo { color: var(--verde); }
+
+/* ---- celular (Android e iPhone) ---- */
+/* Nada pode passar da largura da tela: no celular isso alarga a página inteira (e a lição e os modais junto). */
+.conteudo { overflow-x: clip; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  /* iOS dá zoom em campo com fonte < 16px */
+  input, textarea, select, .fill-input { font-size: 16px !important; }
+
+  /* cabeçalho compacto, uma linha, respeitando o notch */
+  .topo {
+    flex-wrap: nowrap; gap: 8px; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  }
+  .marca-texto { display: none; }
+  .marca-icone { width: 30px; height: 30px; }
+  .stats { flex-wrap: nowrap; gap: 5px; justify-content: flex-end; }
+  .stat { padding: 4px 8px; font-size: .82rem; gap: 4px; }
+  .stat.avatar-topo { padding: 1px; }
+  .stat.avatar-topo .avatar { width: 26px; height: 26px; }
+  .stat.som { padding: 4px 7px; }
+  .anel { width: 16px; height: 16px; }
+
+  /* abas viram barra fixa embaixo, como app */
+  .abas {
+    position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 15;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; overflow: visible;
+    padding: 4px max(2px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(2px, env(safe-area-inset-left));
+    border-top: 1px solid var(--borda); border-bottom: 0; background: var(--superficie);
+  }
+  .abas button {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 0 4px; border-radius: 10px;
+    font-size: .66rem; font-weight: 700; min-width: 0;
+  }
+  .abas button.ativa { box-shadow: none; background: var(--superficie-2); color: var(--verde); }
+  .aba-ico { display: block; font-size: 1.25rem; line-height: 1.2; }
+  .aba-nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .so-largo { display: none; }
+  .so-celular { display: inline; }
+  .abas .badge { position: absolute; top: 1px; left: 52%; margin: 0; min-width: 16px; line-height: 16px; font-size: .62rem; }
+
+  .conteudo {
+    padding: 14px max(12px, env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .cartao { padding: 16px 14px; }
+
+  /* trilha: zigue-zague mais curto para caber */
+  .no-linha { transform: translateX(calc(var(--x) * .4)); }
+  .no-rotulo { width: auto; max-width: 46vw; }
+
+  /* modais em tela cheia */
+  .modal { padding: 0; }
+  .modal-caixa {
+    margin: 0; min-height: 100%; border-radius: 0; border-left: 0; border-right: 0;
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  .modal-caixa h2 { font-size: 1.25rem; }
+  .ea-pe .btn, .ea-pe .btn-sec { flex: 1; }
+
+  /* lição */
+  .sessao-topo { gap: 10px; padding-top: max(12px, env(safe-area-inset-top)); }
+  .sessao-corpo { padding-bottom: 24px; }
+  .sessao-rodape { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .rodape-botoes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rodape-botoes .btn, .rodape-botoes .btn-sec { flex: 1; min-width: 0; }
+
+  .painel-tabelas { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+
+  .perfil-cartao { gap: 12px; }
+  .perfil-botoes { width: 100%; }
+  .perfil-botoes .btn-sec { flex: 1; }
+  .ranking-topo .dica-rotulo { flex-basis: 100%; }
+  .conta-form .btn { align-self: stretch; }
+}
+
+/* telas de toque: sem atalho de teclado e sem "pulinho" de hover que gruda */
+@media (hover: none) {
+  kbd { display: none; }
+  .no:hover, .ea-opcao:hover { transform: none; }
+}

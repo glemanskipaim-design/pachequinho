@@ -43,6 +43,7 @@ function renderizar(conteudoSvg, tamanho, saida) {
 const png = {};
 for (const t of [16, 32, 48, 192, 256, 512]) png[t] = renderizar(svg, t, join(PASTA, `icone-${t}.png`));
 renderizar(maskable, 512, join(PASTA, 'icone-maskable-512.png'));
+renderizar(maskable, 180, join(PASTA, 'icone-180.png'));
 writeFileSync(join(PASTA, 'icone-maskable.svg'), maskable);
 
 // .ico com PNG embutido (aceito desde o Windows Vista): cabeçalho + diretório + imagens.

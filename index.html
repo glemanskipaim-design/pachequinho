@@ -2,28 +2,32 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pachequinho · Banco de Dados</title>
   <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
   <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pachequinho">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1c2027">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <header class="topo">
-    <div class="marca"><span class="marca-nome">Pachequinho</span><span class="marca-sub">Banco de Dados · do zero ao SQL avançado</span></div>
+    <div class="marca"><img class="marca-icone" src="icones/icone.svg" alt="" width="34" height="34"><div class="marca-texto"><span class="marca-nome">Pachequinho</span><span class="marca-sub">Banco de Dados · do zero ao SQL avançado</span></div></div>
     <div id="stats" class="stats"></div>
   </header>
   <nav id="abas" class="abas">
-    <button data-aba="trilha">Trilha</button>
-    <button data-aba="revisao">Revisão</button>
-    <button data-aba="erros">Erros</button>
-    <button data-aba="simulado">Simulado</button>
-    <button data-aba="console">Console SQL</button>
-    <button data-aba="amigos">Amigos</button>
-    <button data-aba="progresso">Progresso</button>
+    <button data-aba="trilha"><span class="aba-ico" aria-hidden="true">🗺️</span><span class="aba-nome">Trilha</span></button>
+    <button data-aba="revisao"><span class="aba-ico" aria-hidden="true">🔁</span><span class="aba-nome">Revisão</span></button>
+    <button data-aba="erros"><span class="aba-ico" aria-hidden="true">🩹</span><span class="aba-nome">Erros</span></button>
+    <button data-aba="simulado"><span class="aba-ico" aria-hidden="true">📝</span><span class="aba-nome">Simulado</span></button>
+    <button data-aba="console"><span class="aba-ico" aria-hidden="true">💻</span><span class="aba-nome"><span class="so-largo">Console SQL</span><span class="so-celular">SQL</span></span></button>
+    <button data-aba="amigos"><span class="aba-ico" aria-hidden="true">🏆</span><span class="aba-nome">Amigos</span></button>
+    <button data-aba="progresso"><span class="aba-ico" aria-hidden="true">📊</span><span class="aba-nome">Progresso</span></button>
   </nav>
   <main id="conteudo" class="conteudo"></main>
   <div id="carregando" class="carregando-tela"></div>
