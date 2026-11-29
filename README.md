@@ -50,7 +50,7 @@ Supabase, plano grátis (o projeto pausa após 7 dias sem uso; reative no painel
 - No painel: Authentication → Sign In / Providers → **Confirm email desligado** (o login usa um e-mail técnico
   `<usuario>@pachequinho.app` que nunca recebe nada; por isso não há recuperação de senha).
 - Ao entrar, o progresso do navegador e o da conta se juntam (`js/mesclar.js`): nada se perde.
-- O XP é enviado pelo navegador; os `check` do schema freiam exageros, mas não é à prova de trapaça.
+- O XP é enviado pelo navegador; os `check` do schema freiam exageros, mas não impedem trapaça de quem sabe mexer no navegador.
 
 ## Publicação
 
