@@ -32,7 +32,7 @@ const PROIBIDO = /\bAV[12]\b|\bprova\b|Encontro|\bEnc\.|\bslides?\b|o professor|
 
 test('conteúdo e interface não citam avaliação, encontros, slides nem professor', () => {
   const arquivos = [
-    ...['index.html', 'README.md', 'js/app.js', 'js/sessao.js', 'js/estado.js', 'js/pachequinho.js', 'js/avatar.js', 'js/editor-avatar.js'],
+    ...['index.html', 'README.md', 'js/app.js', 'js/sessao.js', 'js/estado.js', 'js/pachequinho.js', 'js/avatar.js', 'js/editor-avatar.js', 'js/amigos.js', 'js/nuvem.js', 'supabase/schema.sql'],
   ];
   for (const arq of arquivos) {
     const texto = readFileSync(new URL(`../${arq}`, import.meta.url), 'utf8');

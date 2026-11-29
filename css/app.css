@@ -499,3 +499,40 @@ kbd { font-size: .72em; border: 1px solid var(--borda); border-radius: 4px; padd
   .ea-corpo { flex-direction: column; align-items: stretch; }
   .ea-figura .avatar { width: 128px; height: 128px; }
 }
+
+/* ---- amigos ---- */
+.amigos .cartao { --cor: var(--verde); }
+.conta-abas, .segmentos { display: inline-flex; background: var(--superficie-2); border: 1px solid var(--borda); border-radius: 999px; padding: 3px; gap: 2px; }
+.conta-abas { margin-bottom: 12px; }
+.conta-abas button, .segmentos button {
+  background: none; border: 0; color: var(--suave); font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.conta-abas button[aria-selected="true"], .segmentos button[aria-pressed="true"] { background: var(--verde); color: #0d1a10; }
+.conta-form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin-top: 12px; }
+.conta-form label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: .9rem; }
+.conta-form input, .busca {
+  background: var(--fundo); border: 2px solid var(--borda); border-radius: 12px; color: var(--texto);
+  padding: 10px 12px; font: inherit; font-weight: 500;
+}
+.conta-form input:focus, .busca:focus { outline: none; border-color: var(--verde); }
+.conta-form .nota { margin: 0; }
+.conta-erro { color: var(--vermelho); font-weight: 600; min-height: 1em; }
+.conta-form .btn { align-self: flex-start; }
+.perfil-cartao { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.perfil-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 140px; }
+.perfil-info b { font-size: 1.15rem; }
+.perfil-botoes { display: flex; gap: 8px; }
+.busca { width: 100%; box-sizing: border-box; }
+.ranking-topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ranking-topo .dica-rotulo { flex: 1; margin: 0; }
+.ranking-fala { margin: 12px 0 4px; }
+.lista-pessoas { list-style: none; margin: 10px 0 0; padding: 0; }
+.lista-pessoas li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; }
+.lista-pessoas li + li { margin-top: 2px; }
+.lista-pessoas li.eu { background: rgba(90, 174, 107, .14); box-shadow: inset 3px 0 0 var(--verde); }
+.lista-pessoas li.reticencias { justify-content: center; padding: 0; }
+.lista-pessoas .pos { width: 30px; text-align: center; font-weight: 800; color: var(--suave); font-size: 1.05rem; }
+.lista-pessoas .quem { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.lista-pessoas .quem b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-pessoas .xp { font-weight: 800; color: var(--amarelo); white-space: nowrap; }
+.btn-sec.seguindo { color: var(--verde); }

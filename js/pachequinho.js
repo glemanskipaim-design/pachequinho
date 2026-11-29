@@ -244,6 +244,31 @@ const FALAS = {
     'Escrevi isso com carinho. Muito carinho. Lê inteirinho, por mim.',
     'Agora pratica. Eu vou estar olhando. Com amor.',
   ],
+  conta: [
+    'Quer entrar pra turma? Tá bom. Eu vou ver seu ranking. Todo dia. Com atenção.',
+    'Cria a conta, vai. Assim eu acompanho seu progresso de qualquer computador. De qualquer um.',
+    'Usuário e senha. Anota a senha num lugar seguro. Não no post-it do monitor, eu tô vendo.',
+  ],
+  rankingTopo: [
+    'Primeiro lugar. Aproveita, que isso é raro e eu vou lembrar quando cair.',
+    'Topo do ranking? Tô fingindo que não fiquei emocionado. Não fiquei.',
+    'Primeiro! Agora tem que defender. Sem pressão. Muita pressão.',
+  ],
+  rankingMeio: [
+    'Meio da tabela. Nem lá, nem cá. Bem a sua cara.',
+    'Tem gente na sua frente. Eu só tô comentando. Faz uma liçãozinha, vai.',
+    'Posição decente. Decente é uma palavra bonita pra "dá pra melhorar".',
+  ],
+  rankingFundo: [
+    'Lá embaixo, hein. Mas olha pelo lado bom: daqui só dá pra subir.',
+    'Seus amigos estudaram. Você... existiu. Também é uma conquista.',
+    'Último lugar tem uma vista linda de todo mundo. Aproveita e estuda.',
+  ],
+  rankingSozinho: [
+    'Ranking de uma pessoa só. Você ganhou. Parabéns. Que triste.',
+    'Sem amigos aqui ainda. Tudo bem, você tem a mim. Sempre vai ter a mim.',
+    'Segue alguém, vai. Competir sozinho é só estudar com mais drama.',
+  ],
   slogans: [
     'Modelo torto vira tabela torta.',
     'Dinheiro nunca é float.',

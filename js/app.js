@@ -6,6 +6,8 @@ import { svg, fala } from './pachequinho.js';
 import { svgAvatar } from './avatar.js';
 import { abrirEditorAvatar } from './editor-avatar.js';
 import * as pwa from './pwa.js';
+import * as nuvem from './nuvem.js';
+import { telaAmigos } from './amigos.js';
 import { configurar, iniciarSessao } from './sessao.js';
 import * as estado from './estado.js';
 import * as anima from './anima.js';
@@ -38,9 +40,7 @@ function desenharTopo() {
       <svg viewBox="0 0 36 36" class="anel"><circle cx="18" cy="18" r="15" class="anel-fundo"/><circle cx="18" cy="18" r="15" class="anel-cheio" style="stroke-dasharray:${(pct * 94.2).toFixed(1)} 94.2"/></svg>
       <b>${xpHoje}</b>/${estado.META_DIARIA}</span>
     <button class="stat som" data-a="som" title="${som ? 'Silenciar sons' : 'Ligar sons'}" aria-label="${som ? 'Silenciar sons' : 'Ligar sons'}">${som ? '🔊' : '🔇'}</button>`;
-  $('#stats [data-a=avatar]').addEventListener('click', () => {
-    abrirEditorAvatar({ atual: estado.get().avatar, aoSalvar: (cfg) => { estado.definirAvatar(cfg); desenharTopo(); } });
-  });
+  $('#stats [data-a=avatar]').addEventListener('click', editarAvatar);
   $('#stats [data-a=som]').addEventListener('click', () => {
     const ligado = estado.alternarSom();
     sons.configurarSom(ligado);
@@ -55,6 +55,17 @@ function desenharTopo() {
   });
 }
 
+function editarAvatar() {
+  abrirEditorAvatar({
+    atual: estado.get().avatar,
+    aoSalvar: (cfg) => {
+      estado.definirAvatar(cfg);
+      if (aba === 'amigos') desenhar();
+      else desenharTopo();
+    },
+  });
+}
+
 function mudarAba(nova) {
   aba = nova;
   desenhar();
@@ -63,7 +74,7 @@ function mudarAba(nova) {
 function desenhar() {
   desenharTopo();
   const alvo = $('#conteudo');
-  const telas = { trilha, revisao, simulado, erros, progresso, console: consoleSql };
+  const telas = { trilha, revisao, simulado, erros, progresso, console: consoleSql, amigos };
   alvo.innerHTML = '';
   telas[aba](alvo);
   window.scrollTo({ top: 0 });
@@ -475,6 +486,29 @@ function cartaoInstalar() {
     </div>`;
 }
 
+// ---------- amigos (nuvem) ----------
+
+function amigos(alvo) {
+  telaAmigos(alvo, { estado, abrirEditor: editarAvatar, aoEntrar: puxarDaNuvem, redesenhar: desenhar });
+}
+
+// Junta o progresso da conta com o deste navegador e já devolve o resultado para a nuvem.
+async function puxarDaNuvem() {
+  const mesclado = await nuvem.puxarEMesclar(estado.get());
+  estado.substituir(mesclado);
+  sons.configurarSom(estado.get().som);
+  desenhar();
+}
+
+function ligarNuvem() {
+  if (!nuvem.configurada()) return;
+  estado.aoSalvar(() => nuvem.agendarEnvio(estado.get, estado.sequencia));
+  if (!nuvem.temSessaoSalva()) return;
+  nuvem.usuarioAtual()
+    .then((perfil) => perfil && puxarDaNuvem())
+    .catch(() => { /* offline: continua local e sincroniza no próximo salvamento */ });
+}
+
 // ---------- console SQL ----------
 
 let historicoConsole = "SELECT l.titulo, e.nome AS editora\nFROM livro l\nJOIN editora e ON e.id_editora = l.id_editora\nORDER BY l.titulo;";
@@ -561,6 +595,7 @@ async function iniciar() {
   desenhar();
   setInterval(desenharTopo, 60000);
   pwa.iniciarPwa();
+  ligarNuvem();
   pwa.aoMudarInstalacao(() => { if (aba === 'progresso') desenhar(); });
 }
 

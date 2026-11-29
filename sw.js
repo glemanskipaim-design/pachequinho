@@ -31,7 +31,8 @@ async function cachePrimeiro(req) {
 async function redePrimeiro(req) {
   const cache = await caches.open(CACHE_APP);
   try {
-    const resp = await fetch(req);
+    // no-cache: revalida sempre (o GitHub Pages manda max-age=600, e módulo velho misturado com novo quebra o app)
+    const resp = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
     if (resp.ok) cache.put(req, resp.clone());
     return resp;
   } catch (erro) {

@@ -23,6 +23,7 @@ function vazio() {
   };
 }
 
+const ouvintesSalvar = new Set();
 let estado = comAvatar(carregar());
 salvar(); // grava o avatar sorteado na primeira carga
 
@@ -48,12 +49,24 @@ function carregar() {
   }
 }
 
+// Avisado a cada gravação (a nuvem usa para sincronizar).
+export function aoSalvar(f) {
+  ouvintesSalvar.add(f);
+}
+
 export function salvar() {
   try {
     localStorage.setItem(CHAVE, JSON.stringify(estado));
   } catch {
     /* sem storage (aba privada): o progresso vale só até fechar */
   }
+  ouvintesSalvar.forEach((f) => f());
+}
+
+// Troca o progresso inteiro (ex.: depois de mesclar com a nuvem).
+export function substituir(novo) {
+  estado = comAvatar({ ...vazio(), ...novo });
+  salvar();
 }
 
 export const get = () => estado;
