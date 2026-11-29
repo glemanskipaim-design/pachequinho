@@ -497,6 +497,8 @@ async function puxarDaNuvem() {
   const mesclado = await nuvem.puxarEMesclar(estado.get());
   estado.substituir(mesclado);
   sons.configurarSom(estado.get().som);
+  // envia já (sem esperar o agendamento), para o ranking mostrar o XP certo na primeira tela
+  await nuvem.enviar(estado.get(), estado.sequencia()).catch(() => {});
   desenhar();
 }
 
